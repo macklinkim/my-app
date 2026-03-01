@@ -80,6 +80,20 @@ schema.sql        # D1 테이블 정의 (프로젝트 루트)
   ```
 - 임시 코드(Mock)는 `// ─── 임시 ───` 로 구분하여 표시
 
+## Git 커밋 메시지 규칙
+
+- 모든 커밋 메시지는 **날짜 + 작업 내용**을 포함해서 작성
+- 권장 형식:
+  ```txt
+  YYYY-MM-DD type: 작업 요약
+  ```
+- `type` 예시: `feat`, `fix`, `docs`, `refactor`, `chore`, `test`
+- 예시:
+  ```txt
+  2026-03-01 feat: 로그인/대시보드 인라인 JS를 common 폴더로 분리
+  2026-03-01 docs: 배포 수기 가이드 및 GitHub 업로드 가이드 추가
+  ```
+
 ## HTML/Bootstrap 규칙
 
 - Bootstrap 버전: `5.3.3` (CDN 고정)
