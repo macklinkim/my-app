@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대시보드</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    body { background-color: #f0f2f5; }
+
+    /* ── 사이드바 공통 스타일 ── */
+    .sidebar-inner {
+      background-color: #1e2a3a;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .sidebar-brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      padding: 1.25rem 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+    }
+    .sidebar-nav .nav-link {
+      color: rgba(255, 255, 255, 0.65);
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      margin: 2px 8px;
+      font-size: 0.92rem;
+      transition: background 0.15s;
+    }
+    .sidebar-nav .nav-link:hover,
+    .sidebar-nav .nav-link.active {
+      color: #fff;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    .sidebar-nav .nav-link i { width: 20px; margin-right: 8px; }
+
+    /* ── PC 고정 사이드바 (lg 이상) ── */
+    @media (min-width: 992px) {
+      .sidebar-fixed {
+        width: 240px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 100;
+      }
+      .main-content { margin-left: 240px; }
+    }
+
+    /* ── 모바일 Offcanvas 너비 ── */
+    #mobileSidebar { width: 240px; padding: 0; }
+    #mobileSidebar .offcanvas-body { padding: 0; flex-grow: 1; display: flex; flex-direction: column; }
+
+    /* ── 상단바 ── */
+    .topbar {
+      background-color: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0.7rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    /* ── 카드 ── */
+    .stat-card {
+      border-radius: 10px;
+      border: none;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.07);
+    }
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ PC 고정 사이드바 (lg 이상에서만 표시) ══════════════════════════════ -->
+  <nav class="sidebar-fixed d-none d-lg-block">
+    <div class="sidebar-inner">
+      <a href="#" class="sidebar-brand"><i class="bi bi-layers me-2"></i>MyApp</a>
+      <ul class="nav flex-column mt-3 sidebar-nav flex-grow-1">
+        <li class="nav-item"><a href="#" class="nav-link active"><i class="bi bi-grid"></i> 대시보드</a></li>
+        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-people"></i> 사용자 관리</a></li>
+        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-bar-chart"></i> 통계</a></li>
+        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-gear"></i> 설정</a></li>
+      </ul>
+      <div class="p-3" style="border-top: 1px solid rgba(255,255,255,0.1);">
+        <button class="btn btn-outline-light btn-sm w-100" id="logout-btn-pc">
+          <i class="bi bi-box-arrow-left me-1"></i> 로그아웃
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ 모바일 Offcanvas 사이드바 (lg 미만) ══════════════════════════════════ -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-body sidebar-inner">
+      <div class="sidebar-brand d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-layers me-2"></i>MyApp</span>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="닫기"></button>
+      </div>
+      <ul class="nav flex-column mt-3 sidebar-nav flex-grow-1">
+        <li class="nav-item"><a href="#" class="nav-link active" data-bs-dismiss="offcanvas"><i class="bi bi-grid"></i> 대시보드</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" data-bs-dismiss="offcanvas"><i class="bi bi-people"></i> 사용자 관리</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" data-bs-dismiss="offcanvas"><i class="bi bi-bar-chart"></i> 통계</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" data-bs-dismiss="offcanvas"><i class="bi bi-gear"></i> 설정</a></li>
+      </ul>
+      <div class="p-3" style="border-top: 1px solid rgba(255,255,255,0.1);">
+        <button class="btn btn-outline-light btn-sm w-100" id="logout-btn-mobile">
+          <i class="bi bi-box-arrow-left me-1"></i> 로그아웃
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 메인 영역 ══════════════════════════════════════════════════════════ -->
+  <div class="main-content">
+
+    <!-- 상단바 -->
+    <div class="topbar d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <!-- 햄버거 버튼: 모바일만 표시 -->
+        <button class="btn btn-sm btn-light d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="메뉴">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <span class="text-muted d-none d-sm-inline" style="font-size: 0.85rem;">
+          <i class="bi bi-house me-1"></i> 홈 / 대시보드
+        </span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-bell text-muted fs-5"></i>
+        <div class="d-flex align-items-center gap-2 ms-1">
+          <div
+            class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0"
+            style="width: 34px; height: 34px; font-size: 0.85rem; font-weight: 600;"
+            id="user-avatar"
+          >A</div>
+          <span class="fw-semibold d-none d-sm-inline" id="user-name">로딩 중...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 콘텐츠 -->
+    <div class="p-3 p-lg-4">
+      <h5 class="fw-bold mb-1">대시보드</h5>
+      <p class="text-muted mb-4" id="welcome-msg">환영합니다!</p>
+
+      <!-- 통계 카드: 모바일 2열 / PC 4열 -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-2 gap-sm-3">
+              <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                <i class="bi bi-people-fill"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-muted text-truncate" style="font-size: 0.78rem;">전체 사용자</div>
+                <div class="fw-bold fs-5">1,284</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-2 gap-sm-3">
+              <div class="stat-icon bg-success bg-opacity-10 text-success">
+                <i class="bi bi-cart-check-fill"></i>
+              </div>
+              <div>
+                <div class="text-muted" style="font-size: 0.78rem;">오늘 주문</div>
+                <div class="fw-bold fs-5">48</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-2 gap-sm-3">
+              <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                <i class="bi bi-currency-dollar"></i>
+              </div>
+              <div>
+                <div class="text-muted" style="font-size: 0.78rem;">월 매출</div>
+                <div class="fw-bold fs-5">₩2.4M</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-2 gap-sm-3">
+              <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+              </div>
+              <div>
+                <div class="text-muted" style="font-size: 0.78rem;">미처리 건</div>
+                <div class="fw-bold fs-5">7</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 최근 활동 테이블 -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-semibold border-0 pt-3">최근 활동</div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="ps-3">#</th>
+                  <th>사용자</th>
+                  <th>활동</th>
+                  <th class="d-none d-sm-table-cell">시간</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3 text-muted">1</td>
+                  <td>김철수</td>
+                  <td>회원가입</td>
+                  <td class="text-muted d-none d-sm-table-cell">5분 전</td>
+                  <td><span class="badge bg-success">완료</span></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-muted">2</td>
+                  <td>이영희</td>
+                  <td>주문 #4820</td>
+                  <td class="text-muted d-none d-sm-table-cell">12분 전</td>
+                  <td><span class="badge bg-warning text-dark">처리 중</span></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-muted">3</td>
+                  <td>박민준</td>
+                  <td>비밀번호 변경</td>
+                  <td class="text-muted d-none d-sm-table-cell">1시간 전</td>
+                  <td><span class="badge bg-success">완료</span></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-muted">4</td>
+                  <td>최수진</td>
+                  <td>주문 #4819</td>
+                  <td class="text-muted d-none d-sm-table-cell">2시간 전</td>
+                  <td><span class="badge bg-danger">실패</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/common/js/dashboard.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
